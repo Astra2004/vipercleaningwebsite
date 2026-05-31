@@ -1,0 +1,17 @@
+{
+  "name": "Viper Cleaning Services",
+  "short_name": "Viper Clean",
+  "description": "Website and owner app for Viper Cleaning Services.",
+  "start_url": "app.html#dashboard",
+  "display": "standalone",
+  "background_color": "#f7fbf9",
+  "theme_color": "#111416",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

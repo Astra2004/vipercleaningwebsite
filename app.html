@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viper Cleaning Services Owner App</title>
+  <meta name="description" content="Owner app for Viper Cleaning Services with quote estimating, flyer route tracking, client records, job logging, and business performance dashboard.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111416">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-page">
+  <a class="skip-link" href="#app-main">Skip to content</a>
+  <header class="app-topbar">
+    <a class="brand-lockup" href="index.html" aria-label="Viper Cleaning Services website">
+      <img src="assets/viper-logo.svg" alt="Viper Cleaning Services" width="214" height="64">
+    </a>
+    <nav class="app-nav" aria-label="Owner app navigation">
+      <button type="button" data-target="dashboard" aria-selected="true">Dashboard</button>
+      <button type="button" data-target="estimate">Estimator</button>
+      <button type="button" data-target="flyers">Flyers</button>
+      <button type="button" data-target="clients">Clients</button>
+      <button type="button" data-target="jobs">Jobs</button>
+      <button type="button" data-target="backup">Backup</button>
+    </nav>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <section class="app-hero">
+      <div>
+        <p class="eyebrow">Owner command center</p>
+        <h1>Run Viper Cleaning Services from the field.</h1>
+        <p>Quote fast, mark flyer drops, keep client records clean, and see what the company is bringing in.</p>
+      </div>
+      <div class="status-pill" id="saveStatus">Ready</div>
+    </section>
+
+    <section class="app-panel is-active" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Business snapshot</p>
+          <h2 id="dashboard-title">Dashboard</h2>
+        </div>
+        <button class="button small" type="button" id="refreshDashboard">Refresh</button>
+      </div>
+      <div class="metric-grid" id="metricGrid"></div>
+      <div class="two-column">
+        <article class="tool-card">
+          <h3>Revenue by Month</h3>
+          <div class="bar-chart" id="revenueChart" aria-label="Revenue by month"></div>
+        </article>
+        <article class="tool-card">
+          <h3>Recent Activity</h3>
+          <div class="activity-list" id="activityList"></div>
+        </article>
+      </div>
+      <article class="tool-card">
+        <div class="card-heading">
+          <h3>Open Quotes</h3>
+          <span id="openQuoteCount">0 open</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Quote</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="quoteTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="app-panel" id="estimate" aria-labelledby="estimate-app-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Quote builder</p>
+          <h2 id="estimate-app-title">Estimator</h2>
+        </div>
+        <button class="button small secondary" type="button" id="clearEstimate">Clear</button>
+      </div>
+      <div class="two-column wide-left">
+        <form class="tool-card form-grid" id="estimateForm">
+          <label>Customer Name
+            <input name="clientName" autocomplete="name" placeholder="Customer name">
+          </label>
+          <label>Phone
+            <input name="phone" autocomplete="tel" placeholder="Phone number">
+          </label>
+          <label>Email
+            <input name="email" autocomplete="email" placeholder="Email address">
+          </label>
+          <label>Property Address
+            <input name="address" autocomplete="street-address" placeholder="Street, city, FL">
+          </label>
+          <label>Property Type
+            <select name="propertyType">
+              <option value="residential">Residential home</option>
+              <option value="vacation">Vacation home / rental</option>
+              <option value="commercial">Commercial space</option>
+              <option value="apartment">Apartment / condo</option>
+            </select>
+          </label>
+          <label>Service Type
+            <select name="serviceType">
+              <option value="standard">Standard clean</option>
+              <option value="deep">Deep clean</option>
+              <option value="move">Move-in / move-out</option>
+              <option value="turnover">Vacation turnover</option>
+              <option value="commercial">Commercial clean</option>
+            </select>
+          </label>
+          <label>Square Feet
+            <input name="sqft" type="number" min="250" step="50" value="1600">
+          </label>
+          <label>Bedrooms / Offices
+            <input name="bedrooms" type="number" min="0" step="1" value="3">
+          </label>
+          <label>Bathrooms
+            <input name="bathrooms" type="number" min="0" step="0.5" value="2">
+          </label>
+          <label>Condition
+            <select name="condition">
+              <option value="light">Light upkeep</option>
+              <option value="normal" selected>Normal lived-in</option>
+              <option value="heavy">Heavy buildup</option>
+              <option value="extreme">Major reset</option>
+            </select>
+          </label>
+          <label>Frequency
+            <select name="frequency">
+              <option value="oneTime">One-time</option>
+              <option value="weekly">Weekly</option>
+              <option value="biweekly">Every 2 weeks</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </label>
+          <fieldset class="check-grid">
+            <legend>Add-ons</legend>
+            <label><input type="checkbox" name="addons" value="fridge"> Inside fridge</label>
+            <label><input type="checkbox" name="addons" value="oven"> Inside oven</label>
+            <label><input type="checkbox" name="addons" value="windows"> Interior windows</label>
+            <label><input type="checkbox" name="addons" value="laundry"> Laundry</label>
+            <label><input type="checkbox" name="addons" value="petHair"> Pet hair detail</label>
+            <label><input type="checkbox" name="addons" value="patio"> Patio touch-up</label>
+          </fieldset>
+          <label class="full-row">Notes
+            <textarea name="notes" rows="3" placeholder="Access notes, special rooms, supplies, timing, parking"></textarea>
+          </label>
+          <div class="form-actions full-row">
+            <button class="button primary" type="submit">Calculate Quote</button>
+            <button class="button" type="button" id="saveQuote" disabled>Save Quote</button>
+            <button class="button secondary" type="button" id="saveQuoteClient" disabled>Save Quote + Client</button>
+          </div>
+        </form>
+        <aside class="tool-card quote-result" id="estimateResult">
+          <p class="eyebrow">Estimated price</p>
+          <h3>No quote calculated yet.</h3>
+          <p>Enter the job details and calculate a field-ready price range.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="app-panel" id="flyers" aria-labelledby="flyers-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Door-to-door route log</p>
+          <h2 id="flyers-title">Flyer Tracker</h2>
+        </div>
+        <button class="button small" type="button" id="exportFlyers">Export CSV</button>
+      </div>
+      <div class="two-column wide-left">
+        <form class="tool-card form-grid" id="flyerForm">
+          <label>Address
+            <input name="address" required placeholder="House number and street">
+          </label>
+          <label>Neighborhood
+            <input name="neighborhood" placeholder="Area or subdivision">
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="Flyer dropped">Flyer dropped</option>
+              <option value="No answer">No answer</option>
+              <option value="Interested">Interested</option>
+              <option value="Follow up">Follow up</option>
+              <option value="Do not contact">Do not contact</option>
+              <option value="Booked">Booked</option>
+            </select>
+          </label>
+          <label>Follow-up Date
+            <input name="followUp" type="date">
+          </label>
+          <label>Latitude
+            <input name="lat" placeholder="GPS latitude">
+          </label>
+          <label>Longitude
+            <input name="lng" placeholder="GPS longitude">
+          </label>
+          <label class="full-row">Notes
+            <textarea name="notes" rows="3" placeholder="Gate code, person talked to, cleaning need, callback time"></textarea>
+          </label>
+          <div class="form-actions full-row">
+            <button class="button primary" type="submit">Save Stop</button>
+            <button class="button secondary" type="button" id="useLocation">Use GPS</button>
+          </div>
+        </form>
+        <article class="tool-card route-summary">
+          <h3>Route Totals</h3>
+          <div id="flyerStats" class="mini-stats"></div>
+        </article>
+      </div>
+      <article class="tool-card">
+        <div class="card-heading">
+          <h3>Flyer Stops</h3>
+          <label class="search-box">Search
+            <input id="flyerSearch" placeholder="Address, status, neighborhood">
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Address</th>
+                <th>Neighborhood</th>
+                <th>Status</th>
+                <th>Follow Up</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="flyerTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="app-panel" id="clients" aria-labelledby="clients-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Client records</p>
+          <h2 id="clients-title">Clients</h2>
+        </div>
+        <button class="button small" type="button" id="exportClients">Export CSV</button>
+      </div>
+      <div class="two-column wide-left">
+        <form class="tool-card form-grid" id="clientForm">
+          <label>Name
+            <input name="name" required placeholder="Client or company name">
+          </label>
+          <label>Phone
+            <input name="phone" placeholder="Phone number">
+          </label>
+          <label>Email
+            <input name="email" placeholder="Email address">
+          </label>
+          <label>Address
+            <input name="address" placeholder="Service address">
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="Lead">Lead</option>
+              <option value="Active">Active</option>
+              <option value="Recurring">Recurring</option>
+              <option value="Past">Past</option>
+            </select>
+          </label>
+          <label>Default Service
+            <select name="defaultService">
+              <option value="Standard clean">Standard clean</option>
+              <option value="Deep clean">Deep clean</option>
+              <option value="Vacation turnover">Vacation turnover</option>
+              <option value="Commercial clean">Commercial clean</option>
+              <option value="Move-out clean">Move-out clean</option>
+            </select>
+          </label>
+          <label class="full-row">Notes
+            <textarea name="notes" rows="3" placeholder="Preferences, access, pets, supplies, recurring schedule"></textarea>
+          </label>
+          <div class="form-actions full-row">
+            <button class="button primary" type="submit">Save Client</button>
+            <button class="button secondary" type="reset">Clear</button>
+          </div>
+        </form>
+        <article class="tool-card client-summary">
+          <h3>Client Mix</h3>
+          <div id="clientStats" class="mini-stats"></div>
+        </article>
+      </div>
+      <article class="tool-card">
+        <div class="card-heading">
+          <h3>Client List</h3>
+          <label class="search-box">Search
+            <input id="clientSearch" placeholder="Name, phone, address">
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Phone</th>
+                <th>Default Service</th>
+                <th>Revenue</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="clientTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="app-panel" id="jobs" aria-labelledby="jobs-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Work and money log</p>
+          <h2 id="jobs-title">Jobs</h2>
+        </div>
+        <button class="button small" type="button" id="exportJobs">Export CSV</button>
+      </div>
+      <div class="two-column wide-left">
+        <form class="tool-card form-grid" id="jobForm">
+          <label>Client
+            <select name="clientId" id="jobClientSelect"></select>
+          </label>
+          <label>Service
+            <select name="service">
+              <option value="Standard clean">Standard clean</option>
+              <option value="Deep clean">Deep clean</option>
+              <option value="Vacation turnover">Vacation turnover</option>
+              <option value="Commercial clean">Commercial clean</option>
+              <option value="Move-out clean">Move-out clean</option>
+            </select>
+          </label>
+          <label>Date
+            <input name="date" type="date" required>
+          </label>
+          <label>Amount
+            <input name="amount" type="number" min="0" step="1" required placeholder="Job total">
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="Scheduled">Scheduled</option>
+              <option value="Completed">Completed</option>
+              <option value="Paid">Paid</option>
+              <option value="Canceled">Canceled</option>
+            </select>
+          </label>
+          <label>Payment Method
+            <select name="payment">
+              <option value="">Not set</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+              <option value="Check">Check</option>
+              <option value="Zelle">Zelle</option>
+              <option value="Cash App">Cash App</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="full-row">Notes
+            <textarea name="notes" rows="3" placeholder="Crew, supply notes, upsells, issues, next visit"></textarea>
+          </label>
+          <div class="form-actions full-row">
+            <button class="button primary" type="submit">Save Job</button>
+            <button class="button secondary" type="reset">Clear</button>
+          </div>
+        </form>
+        <article class="tool-card job-summary">
+          <h3>Job Totals</h3>
+          <div id="jobStats" class="mini-stats"></div>
+        </article>
+      </div>
+      <article class="tool-card">
+        <div class="card-heading">
+          <h3>Job History</h3>
+          <label class="search-box">Search
+            <input id="jobSearch" placeholder="Client, service, status">
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="jobTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="app-panel" id="backup" aria-labelledby="backup-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Data controls</p>
+          <h2 id="backup-title">Backup</h2>
+        </div>
+      </div>
+      <div class="two-column">
+        <article class="tool-card">
+          <h3>Export Everything</h3>
+          <p>Download one JSON backup containing clients, quotes, jobs, flyer stops, and rate settings.</p>
+          <button class="button primary" type="button" id="exportJson">Download Backup</button>
+        </article>
+        <article class="tool-card">
+          <h3>Import Backup</h3>
+          <p>Restore a JSON backup exported from this app.</p>
+          <input type="file" id="importJson" accept="application/json">
+        </article>
+      </div>
+      <article class="tool-card danger-zone">
+        <h3>Reset Local Data</h3>
+        <p>This clears the browser data for this app on this device.</p>
+        <button class="button danger" type="button" id="resetData">Reset App Data</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="business-app.js" defer></script>
+</body>
+</html>
