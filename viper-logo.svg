@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" role="img" aria-labelledby="title desc">
+  <title id="title">Viper Cleaning Services logo</title>
+  <desc id="desc">A sharp V mark with clean sparkle details and the Viper Cleaning Services wordmark.</desc>
+  <defs>
+    <linearGradient id="markGradient" x1="24" y1="12" x2="92" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9BE15D"/>
+      <stop offset="0.52" stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#1CA7A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="96" fill="none"/>
+  <g>
+    <path d="M18 16c0-6.627 5.373-12 12-12h64c6.627 0 12 5.373 12 12v64c0 6.627-5.373 12-12 12H30c-6.627 0-12-5.373-12-12V16z" fill="#111416"/>
+    <path d="M34 22h18l14 42 15-42h17L73 76H58L34 22z" fill="url(#markGradient)"/>
+    <path d="M71 22h14l-9 20-7-9 2-11z" fill="#F8FAFC" opacity=".9"/>
+    <path d="M37 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8zM91 58l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z" fill="#F8FAFC"/>
+  </g>
+  <g fill="#111416">
+    <text x="124" y="43" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="800" letter-spacing="0">Viper</text>
+    <text x="124" y="70" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0">CLEANING SERVICES</text>
+  </g>
+</svg>
